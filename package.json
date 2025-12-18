@@ -1,0 +1,70 @@
+{
+  "name": "react-selectable",
+  "version": "4.0.0",
+  "description": "Enable mouse-drag selection of React components with modern hooks API",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "bun run build:esm && bun run build:cjs && bun run build:types",
+    "build:esm": "bun build ./src/index.ts --outdir ./dist --format esm --external react --external react-dom --external classnames",
+    "build:cjs": "bun build ./src/index.ts --outfile ./dist/index.cjs --format cjs --external react --external react-dom --external classnames",
+    "build:types": "tsc -p tsconfig.build.json",
+    "dev": "bun run example/server.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "prepublishOnly": "bun run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wayve/react-selectable.git"
+  },
+  "keywords": [
+    "selectable",
+    "selection",
+    "mouse",
+    "drag",
+    "react",
+    "hooks",
+    "typescript"
+  ],
+  "author": "Dominik Guzy",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/wayve/react-selectable/issues"
+  },
+  "homepage": "https://github.com/wayve/react-selectable#readme",
+  "peerDependencies": {
+    "react": ">=16.8.0",
+    "react-dom": ">=16.8.0"
+  },
+  "dependencies": {
+    "classnames": "^2.5.1"
+  },
+  "devDependencies": {
+    "@happy-dom/global-registrator": "^15.11.7",
+    "@testing-library/react": "^16.1.0",
+    "@types/bun": "latest",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.7.2"
+  }
+}
